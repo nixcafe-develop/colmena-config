@@ -3,6 +3,8 @@
   # timezone and locale
   timeZone = "America/New_York";
   defaultLocale = "en_US.UTF-8";
+  # default login shell (pkgs attribute name, e.g. "zsh", "fish", "nushell")
+  defaultUserShell = "zsh";
   # purr injects home.username/homeDirectory for `<user>@<host>` homes.
   injectHomeUser = false;
   # Your name

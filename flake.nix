@@ -8,8 +8,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    nixos-hardware.url = "https://flakehub.com/f/nixos/nixos-hardware/0.1.*.tar.gz";
-
     darwin = {
       url = "https://flakehub.com/f/nix-darwin/nix-darwin/0.1.*.tar.gz";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -25,6 +23,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.darwin.follows = "darwin";
       inputs.home-manager.follows = "home-manager";
+      inputs.purr.follows = "purr";
     };
 
     colmena = {
@@ -55,9 +54,11 @@
         home = [ inputs.cattery-modules.homeModules.default ];
       };
 
-      outputsBuilder = { pkgs, ... }: {
-        formatter = pkgs.nixfmt;
-      };
+      outputsBuilder =
+        { pkgs, ... }:
+        {
+          formatter = pkgs.nixfmt-tree;
+        };
     }
     // {
       colmenaHive = import ./colmena/colmenaHive { inherit inputs; };

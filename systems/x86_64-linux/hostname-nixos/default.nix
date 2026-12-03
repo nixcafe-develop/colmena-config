@@ -1,17 +1,21 @@
+{ lib, ... }:
 {
-  # If you have hardware.nix, please copy and import it.
-  # You can use `nixos-generate-config` to generate
-  # path: /etc/nixos/hardware-configuration.nix
+  # Generate with `nixos-generate-config --show-hardware-config > hardware.nix`
   # imports = [ ./hardware.nix ];
+
+  # Placeholder root filesystem. Remove once ./hardware.nix is imported.
+  fileSystems."/" = lib.mkDefault {
+    device = "/dev/disk/by-label/nixos";
+    fsType = "ext4";
+  };
 
   cattery = {
     room.desktop.dev.enable = true;
 
-    # Enable kde plasma desktop for this system
+    # Enable KDE Plasma desktop
     desktop.plasma.enable = true;
   };
 
-  # Compatibility Configuration
   # https://search.nixos.org/options?query=system.stateVersion&show=system.stateVersion
   system.stateVersion = "25.11";
 }

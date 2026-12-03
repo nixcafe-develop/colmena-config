@@ -1,9 +1,6 @@
 { inputs, ... }:
 {
-  # if you need to use secrets, set to true
+  # Set to true and point `my-secrets` in flake.nix at your secrets repo to enable.
   enable = false;
-  # Import `my-secrets` in flake.nix
-  # Here, enable and set the secret repository.
-  # If you don’t need to use secrets, you can remove them yourself.
   secretsPath = "${inputs.my-secrets}";
 }
